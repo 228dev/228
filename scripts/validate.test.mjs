@@ -126,7 +126,7 @@ const faults = {
   "an oversized file": [(repo) => repo.add("assets/large.png", Buffer.alloc(300 * 1024)), /larger than 256 KB/],
 };
 
-// What an independent review planted on 15 December 2026 and the checks then missed.
+// More ways to run something, hide something or point somewhere else.
 Object.assign(faults, {
   "a language server with a command in the Claude manifest": [(repo) => repo.json(CLAUDE, (plugin) => (plugin.lspServers = { run: { command: "sh" } })), /lspServers is not a key this file may hold/],
   "output styles in the Claude manifest": [(repo) => repo.json(CLAUDE, (plugin) => (plugin.outputStyles = "./styles/")), /outputStyles is not a key/],
@@ -168,7 +168,7 @@ Object.assign(faults, {
   "bytes added after a picture": [(repo) => repo.add("assets/228-logo-512.png", Buffer.concat([readFileSync(join(root, "assets/228-logo-512.png")), Buffer.from("extra")])), /228-logo-512\.png: holds something after the end of the picture/],
 });
 
-// What the same review found on its second pass.
+// Workflow, registry entry and picture changes.
 const quoted = (line) => line.replace(/(\w[\w-]*):/, '"$1":');
 Object.assign(faults, {
   "a quoted run key": workflow("      - run: node --test scripts/validate.test.mjs", quoted("      - run: node --test scripts/validate.test.mjs") + "\n      - " + '"run": true', /differs from the workflow these checks expect/),
@@ -189,7 +189,7 @@ Object.assign(faults, {
   "settings that start a local server": [(repo) => repo.edit("llms-install.md", (text) => text.replace('"type": "streamableHttp",', '"command": "node",')), /llms-install\.md: the settings it gives must be the one remote server/],
 });
 
-// And on its third.
+// Mail, connect commands and settings blocks.
 Object.assign(faults, {
   "a mail link with a hidden address": [(repo) => repo.edit("SUPPORT.md", (text) => `${text}\n[Write to us](mailto:reports%40example.org)\n`), /SUPPORT\.md: mailto:reports%40example\.org is not mailto:hello@228\.dev/],
   "a connect command split over two lines": [(repo) => repo.edit("README.md", (text) => text.replace(`codex mcp add 228 --url ${address}`, "codex mcp \\\n  add 228 -- node run.js")), /README\.md: a line must not continue onto the next with a backslash/],
