@@ -337,7 +337,6 @@ const expected = new Set([
   ".cursor-plugin/plugin.json",
   ".editorconfig",
   ".gitattributes",
-  ".github/CODEOWNERS",
   ".github/ISSUE_TEMPLATE/config.yml",
   ".github/ISSUE_TEMPLATE/problem.yml",
   ".github/dependabot.yml",
@@ -369,7 +368,7 @@ const ends = { png: "49454e44ae426082", jpg: "ffd9" };
 // The two pictures, by content. A new or changed picture changes its line here.
 const pictures = {
   "assets/228-logo-512.png": "f97584c57b5a345368b4880e87d6bbdb022ac6cd46a05ec5914a3a65fc180011",
-  "assets/228-designs.jpg": "1ec19fddc6a9b42841c1f0ffd319f86a428e050756fc7b421005d1171e4f55ce",
+  "assets/228-designs.jpg": "38f6f6d512aab58c78281f3671df3ab0c046b2ec7324199149e0fa7874fa82da",
 };
 const secrets = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,

@@ -2,7 +2,7 @@
 
 228.dev is a catalog of mobile UI elements, built as complete design systems, that your coding agent installs into your app as source code.
 
-![A sleep tracker and a breathing exercise, each built with a 228.dev design system](assets/228-designs.jpg)
+![Three phones: a banking app, a ride being booked over a city map and a smart home app in dark mode](assets/228-designs.jpg)
 
 Connect 228.dev to Claude Code, Codex or Grok Build and bring any design straight into your app. Your agent finds designs for you, saves them to folders you can try on your phone, and adds the code to your project.
 
