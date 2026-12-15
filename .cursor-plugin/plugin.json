@@ -1,0 +1,24 @@
+{
+  "name": "228",
+  "displayName": "228.dev",
+  "description": "Connect 228.dev to your coding agent and bring mobile elements and pages straight into your app.",
+  "version": "0.3.0",
+  "author": {
+    "name": "228.dev",
+    "email": "hello@228.dev"
+  },
+  "homepage": "https://228.dev",
+  "repository": "https://github.com/228dev/228",
+  "license": "MIT",
+  "keywords": [
+    "mobile-ui",
+    "design-system",
+    "react-native",
+    "expo",
+    "ui-kit",
+    "mcp"
+  ],
+  "logo": "assets/228-logo-512.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

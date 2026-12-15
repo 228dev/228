@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/228dev/228/security/advisories/new
+    about: Please report vulnerabilities privately.
+  - name: Account, credits or design help
+    url: https://github.com/228dev/228/blob/main/SUPPORT.md
+    about: Get help with your account or a design you installed.

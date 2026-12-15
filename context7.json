@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "228.dev",
+  "description": "A catalog of mobile UI elements, built as complete design systems, that your coding agent installs into your app as source code.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    "assets",
+    "scripts",
+    ".github"
+  ],
+  "rules": [
+    "Connect the 228.dev MCP server at https://mcp.228.dev before searching or installing.",
+    "Use search_catalog to find designs, and get_item to read the details of one.",
+    "Install only what the user asks for, with install_item or install_folder, and ask before replacing a file the user has changed."
+  ]
+}

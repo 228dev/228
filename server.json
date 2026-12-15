@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.228/228",
+  "title": "228.dev",
+  "description": "Connect 228.dev to Claude Code, Codex or Grok Build and bring any design straight into your app.",
+  "version": "0.3.0",
+  "websiteUrl": "https://228.dev/mcp",
+  "repository": {
+    "url": "https://github.com/228dev/228",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://228.dev/brand/kit/228-app-icon-1024.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    },
+    {
+      "src": "https://228.dev/brand/kit/228-app-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.228.dev"
+    }
+  ]
+}

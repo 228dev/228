@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "228",
+  "description": "Connect 228.dev to your coding agent and bring mobile elements and pages straight into your app.",
+  "version": "0.3.0",
+  "author": {
+    "name": "228.dev",
+    "email": "hello@228.dev",
+    "url": "https://228.dev"
+  },
+  "homepage": "https://228.dev",
+  "repository": "https://github.com/228dev/228",
+  "license": "MIT",
+  "keywords": [
+    "mobile-ui",
+    "design-system",
+    "react-native",
+    "expo",
+    "ui-kit",
+    "mcp"
+  ]
+}

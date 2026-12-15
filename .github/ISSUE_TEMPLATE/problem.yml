@@ -1,0 +1,37 @@
+name: Report a problem
+description: Something is wrong with connecting, a plugin, the skill or the documentation.
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public, so please leave out access tokens, sign-in links and email addresses.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - Connecting or signing in
+        - Plugin or skill
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      placeholder: For example, Codex 0.153
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce it and any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
