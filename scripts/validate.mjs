@@ -337,7 +337,6 @@ const expected = new Set([
   ".cursor-plugin/plugin.json",
   ".editorconfig",
   ".gitattributes",
-  ".github/CODEOWNERS",
   ".github/ISSUE_TEMPLATE/config.yml",
   ".github/ISSUE_TEMPLATE/problem.yml",
   ".github/dependabot.yml",
