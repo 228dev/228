@@ -20,6 +20,17 @@ const files = entries
 const read = (path) => readFileSync(join(root, path), "utf8");
 const isImage = (path) => /\.(png|jpg)$/.test(path);
 
+// Read the title as data from the event file. Never interpolate it into a shell command.
+if (process.env.GITHUB_EVENT_NAME === "pull_request") {
+  const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+  const title = event.pull_request?.title;
+  const format = /^(feat|fix|docs|spec|test|ci|chore|refactor|perf|revert)(?:\([a-z0-9]+(?:-[a-z0-9]+)*\))?: \S.*$/u;
+  check(
+    typeof title === "string" && format.test(title) && title === title.trimEnd() && !title.endsWith("."),
+    "Use a pull request title like 'feat(skill): support folder installs' or 'docs: update setup instructions'. See CONTRIBUTING.md for allowed types.",
+  );
+}
+
 // Every JSON file parses.
 const json = {};
 for (const path of files.filter((name) => name.endsWith(".json"))) {
@@ -231,6 +242,7 @@ const workflowText = [
   "name: Validate",
   "on:",
   "  pull_request:",
+  "    types: [opened, edited, reopened, synchronize]",
   "  push:",
   "    branches: [main]",
   "permissions:",
@@ -255,7 +267,7 @@ const workflowText = [
 for (const path of files.filter((name) => name.startsWith(".github/workflows/"))) {
   const lines = read(path).split(/\r?\n/).map((line) => line.replace(/\s+#.*$/, "").trimEnd());
   check(!lines.some((line) => line.includes("pull_request_target")), `${path}: must not use pull_request_target`);
-  // It starts only on a pull request or a push, runs only the two checks, and reads nothing a stranger can write.
+  // It starts only on a pull request or a push, runs only the two checks, and keeps user input out of shell commands.
   // Read without its comments and with each commit named only as a commit, it is this text and nothing else.
   const written = lines.filter((line) => line.trim()).map((line) => line.replace(/@[0-9a-f]{40}$/, "@commit"));
   check(JSON.stringify(written) === JSON.stringify(workflowText), `${path}: differs from the workflow these checks expect`);
@@ -271,7 +283,7 @@ for (const path of files.filter((name) => name.startsWith(".github/workflows/"))
   }
   check(start >= 0 && lines.filter((line) => /^["']?on["']?\s*:/.test(line)).length === 1, `${path}: must say what starts it once, as on:`);
   check(triggers.length > 0 && triggers.every((line) => line === "pull_request:" || line === "push:"), `${path}: may start only on pull_request and push`);
-  const plain = lines.map((line) => line.replaceAll("${{ github.workflow }}", "").replaceAll("${{ github.ref }}", "").replace(/^(\s+branches:) \[main\]$/, "$1"));
+  const plain = lines.filter((line) => line !== "    types: [opened, edited, reopened, synchronize]").map((line) => line.replaceAll("${{ github.workflow }}", "").replaceAll("${{ github.ref }}", "").replace(/^(\s+branches:) \[main\]$/, "$1"));
   check(!plain.some((line) => /[{}\[\]\\&*!|>%@`]/.test(line.replace(/@[0-9a-f]{40}$/, ""))), `${path}: holds an expression, a quoted escape or a block this workflow does not need`);
   check(!lines.some((line) => /secrets\s*\.|github\s*\.\s*event|head_ref|persist-credentials:\s*true/i.test(line)), `${path}: must not read secrets or anything a pull request's author writes, or keep the checkout's credential`);
   const runsOf = lines.filter((line) => /\brun\s*:/.test(line)).map((line) => line.trim());
