@@ -10,7 +10,7 @@ description: Find, save and install 228.dev mobile UI elements and pages through
 ## Before you start
 
 - This skill uses the tools of the 228.dev MCP server at `https://mcp.228.dev`. If they are missing, ask the user to connect the server.
-- Searching works before sign-in in coding agents. For anything else, use the client's own sign-in, or show the user the link from `sign_in` where that tool is available.
+- Every tool needs the user signed in. Use the client's own sign-in, or show the user the link from `sign_in` where that tool is available.
 - Check which framework the app uses. `get_item` lists the languages each design is available in.
 
 ## Find
