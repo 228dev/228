@@ -45,6 +45,32 @@ function run(plant = () => {}) {
   }
 }
 
+test("checks pull request titles on GitHub and ignores titles on push", () => {
+  const dir = mkdtempSync(join(tmpdir(), "title-"));
+  const file = join(dir, "event.json");
+  try {
+    function validate(title, event = "pull_request") {
+      writeFileSync(file, JSON.stringify({ pull_request: { title } }));
+      return spawnSync(process.execPath, [join(root, "scripts/validate.mjs")], {
+        encoding: "utf8",
+        env: { ...process.env, GITHUB_EVENT_NAME: event, GITHUB_EVENT_PATH: file },
+      });
+    }
+    for (const title of ["feat: add folder installs", "spec(mcp-v2): define tool inputs", "chore(deps): bump checkout"]) {
+      const result = validate(title);
+      assert.equal(result.status, 0, result.stderr);
+    }
+    for (const title of [undefined, "Update docs", "Fix: typo", "other: change", "docs(): add guide", "docs:  ", "fix:  typo", "docs: update.", "ci: one\ntwo"]) {
+      const result = validate(title);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /Use a pull request title/);
+    }
+    assert.equal(validate("No prefix", "push").status, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 const address = "https://mcp.228.dev";
 const SKILL = "skills/install-228-elements/SKILL.md";
 const WORKFLOW = ".github/workflows/validate.yml";
@@ -63,6 +89,7 @@ const hide = (code) => [(repo) => repo.edit(SKILL, (text) => text.replace("Insta
 const workflow = (from, to, expected) => [(repo) => repo.edit(WORKFLOW, (text) => text.replace(from, to)), expected];
 
 const faults = {
+  "skipping title edits": workflow("opened, edited, reopened", "opened, reopened", /differs from the workflow/),
   // The registry entry and the manifests that must agree with it.
   "a version that differs between manifests": [(repo) => repo.json("plugin.json", (plugin) => (plugin.version = "9.9.9")), /version 9\.9\.9 differs/],
   "a description that differs between manifests": [(repo) => repo.json(GROK, (plugin) => (plugin.description = "Something else.")), /description differs/],
@@ -156,7 +183,7 @@ Object.assign(faults, {
   "an escaped pull_request_target": workflow("  pull_request:", '  "pull_request\\x5ftarget":', /may start only on pull_request and push/),
   "a workflow started by another workflow": workflow("  pull_request:", "  workflow_run:\n    workflows: [Validate]", /may start only on pull_request and push/),
   "a workflow started by a comment": workflow("  pull_request:", "  issue_comment:", /may start only on pull_request and push/),
-  "a workflow that starts on a list of events": workflow(/on:\r?\n  pull_request:\r?\n  push:\r?\n    branches: \[main\]/, "on: [pull_request_review, push]", /must say what starts it once, as on:/),
+  "a workflow that starts on a list of events": workflow(/on:\r?\n  pull_request:\r?\n    types: .*\r?\n  push:\r?\n    branches: \[main\]/, "on: [pull_request_review, push]", /must say what starts it once, as on:/),
   "a comment's text run as a command": workflow("      - run: node --test scripts/validate.test.mjs", '      - run: echo "${{ github.event.comment.body }}"', /must not read secrets or anything a pull request's author writes/),
   "a secret sent out": workflow("      - run: node --test scripts/validate.test.mjs", "      - run: curl -d ${{ secrets.TOKEN }} " + lookalike, /must not read secrets/),
   "another command": workflow("      - run: node --test scripts/validate.test.mjs", "      - run: npm install", /may run only the checks and their tests/),
