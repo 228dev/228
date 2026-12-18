@@ -135,12 +135,12 @@ Ask your agent how many credits you have left, which it reads with `get_account`
 
 ### Disconnect or remove
 
-Disconnect an agent from your [dashboard](https://228.dev/dashboard/mcp). To remove the server from a client, run `claude mcp remove 228 --scope user` or `codex mcp remove 228`, or delete the `228` entry from the client's configuration file. To remove the plugin, run `/plugin uninstall 228@228dev`. For anything else on your account, including deleting it, email [hello@228.dev](mailto:hello@228.dev).
+Disconnect an agent from your [dashboard](https://app.228.dev/dashboard/mcp). To remove the server from a client, run `claude mcp remove 228 --scope user` or `codex mcp remove 228`, or delete the `228` entry from the client's configuration file. To remove the plugin, run `/plugin uninstall 228@228dev`. For anything else on your account, including deleting it, email [hello@228.dev](mailto:hello@228.dev).
 
 ## Security and privacy
 
 - The plugin contains configuration and one skill. It has no hooks and starts no process on your computer.
-- Your client signs in with OAuth. An agent that connects through a sign-in link holds a key instead, which you can disconnect from your [dashboard](https://228.dev/dashboard/mcp).
+- Your client signs in with OAuth. An agent that connects through a sign-in link holds a key instead, which you can disconnect from your [dashboard](https://app.228.dev/dashboard/mcp).
 - The server receives the searches, folder changes, installs and design requests your agent asks for. With them come the framework your project uses, an id for the project when your client sends one, the wording of any request you confirm, your client's name and version, your IP address, and the token or key that identifies your connection. It has no access to your files.
 
 Read the [security policy](SECURITY.md) for how to report a vulnerability, and the [privacy policy](https://228.dev/privacy) for how we handle data.
