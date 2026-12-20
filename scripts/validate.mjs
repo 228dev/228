@@ -128,6 +128,7 @@ for (const path of files.filter((name) => !isImage(name))) {
     }
     const known =
       hosts.includes(url.host) ||
+      (["README.md", "SECURITY.md"].includes(path) && url.host === "app.228.dev" && url.pathname === "/dashboard/mcp" && !url.search && !url.hash) ||
       (url.host === "github.com" && githubPaths.some((start) => url.pathname === start || url.pathname.startsWith(`${start}/`))) ||
       (testHosts[path] ?? []).includes(url.host);
     check(link.startsWith("https://") && known && !url.username && !url.password, `${path}: ${link} is not an address these files may name`);

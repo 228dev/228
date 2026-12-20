@@ -32,4 +32,4 @@ An MCP server lets an AI agent act for you, and agents can be misled by text the
 - Connect only to `https://mcp.228.dev`, and check that the page asking you to approve is on `228.dev`.
 - Keep your client's approval prompts on for tools that write, especially `install_item` and `install_folder`, which use credits.
 - Review installed source and packages before you ship them, as you would any dependency.
-- Treat the key from a sign-in link like a password. Disconnect an agent you no longer use from your [dashboard](https://228.dev/dashboard/mcp).
+- Treat the key from a sign-in link like a password. Disconnect an agent you no longer use from your [dashboard](https://app.228.dev/dashboard/mcp).
