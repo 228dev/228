@@ -17,7 +17,7 @@ The server is hosted at `https://mcp.228.dev`. There is no API key to manage and
 ### Prerequisites
 
 1. A client that supports remote MCP servers, such as Claude Code, Codex or Grok Build.
-2. A 228.dev account. Sign in with your email address and the six-digit code we send to it. New accounts are free to start, with no card needed.
+2. A 228.dev account to search the full catalog, save designs and install code. Follow the sign-in prompt in your client.
 3. A React Native, Jetpack Compose, Flutter or SwiftUI project to install designs into.
 
 ### Claude Code
@@ -93,29 +93,39 @@ Find a settings page on 228.dev and tell me which color schemes it comes in.
 
 ## Tools
 
+Your client lists the tools available for your connection. If your client handles sign-in, you may not see `sign_in`. Some connections also omit `get_checkout_link`.
+
 | Tool | What it does | Access |
 | --- | --- | --- |
-| `search_catalog` | Finds elements and pages, with the cost of each | Read |
-| `get_item` | Reads the details of one element or page | Read |
-| `list_folders` | Lists your folders | Read |
-| `open_folder` | Lists what is in a folder | Read |
+| `search_catalog` | Finds elements and pages and shows their prices in credits | Read |
+| `get_item` | Shows a design's version, frameworks, states and color schemes | Read |
+| `list_projects` | Lists the projects you use to group folders | Read |
+| `list_folders` | Lists your folders, optionally filtered by project | Read |
+| `open_folder` | Shows the designs in a folder and the version you saved for each | Read |
+| `get_preview_selection` | Checks which design you chose on your phone | Read |
+| `get_implementation_guide` | Returns setup steps for a version you own or a folder of owned versions | Read |
 | `get_account` | Shows your plan and the credits you have left | Read |
 | `get_checkout_link` | Gives you a link to add credits. You pay on the page it opens | Read |
 | `sign_in` | Gives you a link to sign in, for agents that run commands | Write |
-| `create_folder` | Makes a folder of designs you can try on your phone | Write |
-| `add_to_folder` | Adds designs to a folder | Write |
+| `create_project` | Creates a project to group folders for one app | Write |
+| `move_folder` | Assigns a folder to a project or removes it from that project | Write |
+| `create_folder` | Saves up to 25 designs in a new folder | Write |
+| `add_to_folder` | Adds up to 25 designs at a time to an existing folder | Write |
+| `start_folder_preview` | Opens a temporary phone preview of an existing folder | Write |
 | `submit_catalog_request` | Sends a request for a design, once you confirm it | Write |
-| `install_item` | Gets the code for one design, using credits the first time | Write |
-| `install_folder` | Gets the code for a whole folder, using credits the first time | Write |
+| `install_item` | Gets the source code for one version of a design | Write |
+| `install_folder` | Gets the saved versions of all designs in a folder of up to 25 items | Write |
 
 Every tool carries the Model Context Protocol annotations that tell your client whether it reads or writes, so your client can ask before it acts.
 
 ## How an install works
 
-1. You ask your agent to install a design.
-2. The server returns a download link on 228.dev that lasts 15 minutes.
-3. Your agent unpacks the source and fonts into your project, following the steps that come with the install, and asks before replacing a file you have changed. In a React Native project they go into `src/228`.
-4. Your agent tells you which packages the design needs, and adds the ones your project does not have.
+Saving a design or choosing it on your phone costs no credits. The first install of a version uses credits. You can download that same version again at no extra cost.
+
+1. Tell your agent which design or folder to install. Check the versions, framework and credit cost before you approve.
+2. The server returns a private download link on `mcp.228.dev`. It expires after 15 minutes. If it expires, ask your agent for the same version again.
+3. Your agent checks the archive and follows the installation steps for your framework. In React Native, the files go into `src/228`. Your agent asks before replacing files you have changed.
+4. Your agent identifies any missing packages and asks before adding them.
 
 The code is then yours to read and edit like the rest of your app.
 
@@ -123,7 +133,7 @@ The code is then yours to read and edit like the rest of your app.
 
 ### The sign-in page does not open
 
-In Claude Code, run `claude mcp login 228`, or run `/mcp` inside a session and authenticate 228. In Codex, run `codex mcp login 228`. The page that asks you to approve is always on `228.dev`.
+In Claude Code, run `claude mcp login 228`, or run `/mcp` inside a session and authenticate 228. In Codex, run `codex mcp login 228`. Check that the approval page is on `app.228.dev` and names the client you want to connect.
 
 ### The tools do not appear
 
@@ -131,7 +141,7 @@ Start a new session after you connect, because most clients load tools when a se
 
 ### An install says there are not enough credits
 
-Ask your agent how many credits you have left, which it reads with `get_account`. It can give you a link to add more with `get_checkout_link`, and you pay on the page that opens. Plans are on the [pricing page](https://228.dev/pricing).
+Ask your agent to check your balance with `get_account`. If your connection offers `get_checkout_link`, you can ask for a link to add credits. You complete the payment yourself. Plans are on the [pricing page](https://228.dev/pricing).
 
 ### Disconnect or remove
 
