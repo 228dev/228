@@ -167,6 +167,8 @@ Object.assign(faults, {
   "a second script": [(repo) => repo.add("scripts/other.mjs", "export {};\n"), notExpected("scripts/other\\.mjs")],
   "a composite action": [(repo) => repo.add(".github/actions/run/action.yml", "runs:\n  using: composite\n"), notExpected("\\.github/actions/run/action\\.yml")],
   "a second workflow": [(repo) => repo.add(".github/workflows/other.yml", "on:\n  push:\npermissions:\n  contents: read\n"), notExpected("\\.github/workflows/other\\.yml")],
+  "a skill that skips the paid quote": [(repo) => repo.edit(SKILL, (text) => text.replace("quoteId", "itemId")), /SKILL[.]md: must keep the line "For paid installs/],
+  "a skill that reuses an expired quote": [(repo) => repo.edit(SKILL, (text) => text.replace("get a new quote and ask again", "retry immediately")), /SKILL[.]md: must keep the line "If a quote changes/],
   "a skill that accepts a download from anywhere": [(repo) => repo.edit(SKILL, (text) => text.replace("Require the exact origin", "Allow any origin including")), /SKILL\.md: must keep the line "Require the exact origin/],
   "a skill that permits the previous download host": [(repo) => repo.edit(SKILL, (text) => text.replace("exact origin `https://mcp.228.dev`", "exact origin `https://228.dev`")), /SKILL\.md: must keep the line "Require the exact origin/],
   "a skill that allows other download paths": [(repo) => repo.edit(SKILL, (text) => text.replace("/api/install/", "/api/")), /SKILL\.md: must keep the line "Require the exact origin/],

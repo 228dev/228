@@ -17,3 +17,4 @@
 
 2. Sign in when the client asks, with an email address and the six-digit code sent to it.
 3. To check the connection, search for "tab bar" with `search_catalog`.
+4. Before installing, use `quote_items` for one exact version or `open_folder` for a saved folder. Confirm versions, framework and total with the user. For paid installs, pass the matching `quoteId` within 15 minutes. Requote and ask again if it changes or expires.
