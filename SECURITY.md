@@ -4,7 +4,7 @@
 
 Please report security problems privately and keep them out of public issues.
 
-- Use [private vulnerability reporting](https://github.com/228dev/228/security/advisories/new) on GitHub, or
+- Use [private vulnerability reporting](https://github.com/228dev/mcp/security/advisories/new) on GitHub, or
 - email [hello@228.dev](mailto:hello@228.dev) with "Security" in the subject.
 
 Include what you found, the steps to reproduce it and the effect it could have. Leave out passwords, access tokens and other people's data.

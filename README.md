@@ -30,7 +30,7 @@ claude mcp login 228
 Or install the plugin, which adds the server together with a skill for finding and installing designs. Use the plugin or the commands above, not both.
 
 ```text
-/plugin marketplace add 228dev/228
+/plugin marketplace add 228dev/mcp
 /plugin install 228@228dev
 ```
 
@@ -98,6 +98,7 @@ Your client lists the tools available for your connection. If your client handle
 | Tool | What it does | Access |
 | --- | --- | --- |
 | `search_catalog` | Finds elements and pages and shows their prices in credits | Read |
+| `quote_items` | Checks the cost of selected versions and gives a quote ID for a single version | Read |
 | `get_item` | Shows a design's version, frameworks, states and color schemes | Read |
 | `list_projects` | Lists the projects you use to group folders | Read |
 | `list_folders` | Lists your folders, optionally filtered by project | Read |
@@ -122,7 +123,7 @@ Every tool carries the Model Context Protocol annotations that tell your client 
 
 Saving a design or choosing it on your phone costs no credits. The first install of a version uses credits. You can download that same version again at no extra cost.
 
-1. Tell your agent which design or folder to install. Check the versions, framework and credit cost before you approve.
+1. Tell your agent which design or folder to install. Your agent checks the cost with `quote_items` for one version or `open_folder` for a folder. Confirm the versions, framework and total. Paid installs need the matching `quoteId` within 15 minutes. A changed or expired quote needs fresh approval.
 2. The server returns a private download link on `mcp.228.dev`. It expires after 15 minutes. If it expires, ask your agent for the same version again.
 3. Your agent checks the archive and follows the installation steps for your framework. In React Native, the files go into `src/228`. Your agent asks before replacing files you have changed.
 4. Your agent identifies any missing packages and asks before adding them.
